@@ -1,0 +1,127 @@
+<div class="cp-admin-layout">
+  <div class="cp-admin-header">
+    <h1 class="cp-admin-title">{{ isEdit ? 'Edit Job' : 'New Job Posting' }}</h1>
+    <button class="cp-btn cp-btn--ghost" (click)="cancel()">Cancel</button>
+  </div>
+
+  <form class="cp-form-card" [formGroup]="form" (ngSubmit)="save()">
+
+    <div class="cp-form-grid">
+      <div class="cp-form-group">
+        <label class="cp-label">Job title *</label>
+        <input class="cp-input" formControlName="title" placeholder="e.g. Senior Angular Developer" />
+        <span class="cp-error" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+          Title is required
+        </span>
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Designation *</label>
+        <input class="cp-input" formControlName="designation" placeholder="e.g. Senior Frontend Developer" />
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Department *</label>
+        <input class="cp-input" formControlName="department" placeholder="e.g. Engineering" />
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Location *</label>
+        <input class="cp-input" formControlName="location" placeholder="e.g. Remote / Bangalore" />
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Employment type *</label>
+        <select class="cp-input" formControlName="employmentType">
+          <option *ngFor="let t of employmentTypes" [value]="t.value">{{ t.label }}</option>
+        </select>
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Status</label>
+        <select class="cp-input" formControlName="status">
+          <option value="draft">Draft</option>
+          <option value="published">Published</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Experience min (years)</label>
+        <input class="cp-input" type="number" formControlName="experienceMin" min="0" />
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Experience max (years)</label>
+        <input class="cp-input" type="number" formControlName="experienceMax" min="0" />
+      </div>
+    </div>
+
+    <div class="cp-form-group cp-form-group--full">
+      <label class="cp-label">Description *</label>
+      <textarea class="cp-input cp-textarea" formControlName="description"
+        placeholder="Describe the role..." rows="4"></textarea>
+    </div>
+
+    <div class="cp-form-group cp-form-group--full">
+      <label class="cp-label">Skills</label>
+      <div class="cp-skill-tags" style="margin-bottom: 0.5rem">
+        <span class="cp-tag cp-tag--active" *ngFor="let s of skillsArray">
+          {{ s }}
+          <span class="cp-tag-remove" (click)="removeSkill(s)">×</span>
+        </span>
+      </div>
+      <input class="cp-input" placeholder="Type skill and press Enter"
+        (keydown.enter)="addSkill($event); $event.preventDefault()" />
+    </div>
+
+    <div class="cp-form-group cp-form-group--full">
+      <label class="cp-label">Responsibilities</label>
+      <div *ngFor="let ctrl of responsibilities.controls; let i = index"
+           class="cp-array-row">
+        <input class="cp-input" [formControl]="$any(ctrl)"
+          placeholder="e.g. Lead frontend architecture" />
+        <button type="button" class="cp-btn cp-btn--danger cp-btn--sm"
+          (click)="removeResponsibility(i)">×</button>
+      </div>
+      <button type="button" class="cp-btn cp-btn--ghost cp-btn--sm"
+        (click)="addResponsibility()">+ Add responsibility</button>
+    </div>
+
+    <div class="cp-form-group cp-form-group--full">
+      <label class="cp-label">Requirements</label>
+      <div *ngFor="let ctrl of requirements.controls; let i = index"
+           class="cp-array-row">
+        <input class="cp-input" [formControl]="$any(ctrl)"
+          placeholder="e.g. 3+ years Angular experience" />
+        <button type="button" class="cp-btn cp-btn--danger cp-btn--sm"
+          (click)="removeRequirement(i)">×</button>
+      </div>
+      <button type="button" class="cp-btn cp-btn--ghost cp-btn--sm"
+        (click)="addRequirement()">+ Add requirement</button>
+    </div>
+
+    <div formGroupName="salary" class="cp-form-grid">
+      <div class="cp-form-group">
+        <label class="cp-label">Salary min</label>
+        <input class="cp-input" type="number" formControlName="min" />
+      </div>
+      <div class="cp-form-group">
+        <label class="cp-label">Salary max</label>
+        <input class="cp-input" type="number" formControlName="max" />
+      </div>
+      <div class="cp-form-group">
+        <label class="cp-label">Currency</label>
+        <input class="cp-input" formControlName="currency" />
+      </div>
+    </div>
+
+    <div class="cp-form-actions">
+      <button type="button" class="cp-btn cp-btn--ghost" (click)="cancel()">Cancel</button>
+      <button type="submit" class="cp-btn cp-btn--primary" [disabled]="saving">
+        {{ saving ? 'Saving...' : (isEdit ? 'Update Job' : 'Create Job') }}
+      </button>
+    </div>
+
+  </form>
+</div>

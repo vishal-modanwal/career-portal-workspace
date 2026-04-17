@@ -1,0 +1,41 @@
+.cp-table-wrapper {
+  background: var(--cp-bg-card);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  overflow: hidden;
+}
+
+.cp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cp-table th {
+  background: var(--cp-bg-table-head);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cp-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--cp-border);
+  white-space: nowrap;
+}
+
+.cp-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--cp-border);
+  font-size: 0.875rem;
+  vertical-align: middle;
+  color: var(--cp-text-primary);
+}
+
+.cp-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cp-table tr:hover td {
+  background: #fafbff;
+  transition: background var(--cp-transition);
+}

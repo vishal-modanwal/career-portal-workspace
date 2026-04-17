@@ -1,0 +1,233 @@
+/* ── Card ──────────────────────────────────── */
+.cp-card {
+  background: var(--cp-bg-card);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: box-shadow var(--cp-transition), transform var(--cp-transition);
+}
+
+.cp-card:hover {
+  box-shadow: var(--cp-shadow-card);
+  transform: translateY(-2px);
+}
+
+.cp-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.cp-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--cp-text-primary);
+}
+
+.cp-card__designation {
+  font-size: 0.875rem;
+  color: var(--cp-text-secondary);
+  margin: 0 0 0.5rem;
+}
+
+.cp-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--cp-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.cp-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cp-text-hint);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.cp-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cp-border);
+}
+
+.cp-card__date {
+  font-size: 0.78rem;
+  color: var(--cp-text-hint);
+}
+
+/* ── Skill tags ────────────────────────────── */
+.cp-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cp-skill-tags--sm .cp-tag {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.cp-tag {
+  background: var(--cp-primary-light);
+  color: var(--cp-primary);
+  border: 1px solid var(--cp-primary-border);
+  border-radius: var(--cp-radius-pill);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background var(--cp-transition);
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cp-tag:hover {
+  background: #e0dfff;
+}
+
+.cp-tag--active {
+  background: var(--cp-primary);
+  color: #fff;
+  border-color: var(--cp-primary);
+}
+
+.cp-tag--more {
+  background: #f5f5f5;
+  color: var(--cp-text-muted);
+  border-color: var(--cp-border);
+  cursor: default;
+}
+
+.cp-tag-remove {
+  cursor: pointer;
+  font-weight: 700;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+.cp-tag-remove:hover {
+  opacity: 1;
+}
+
+/* ── Employment badges ─────────────────────── */
+.cp-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: var(--cp-radius-pill);
+  padding: 0.2rem 0.6rem;
+  white-space: nowrap;
+}
+
+.cp-badge--full-time  { background: var(--cp-success-bg); color: var(--cp-success); }
+.cp-badge--part-time  { background: var(--cp-warning-bg); color: var(--cp-warning); }
+.cp-badge--contract   { background: var(--cp-primary-light); color: var(--cp-primary); }
+.cp-badge--internship { background: #fce7f3; color: #9d174d; }
+
+/* ── Status badges ─────────────────────────── */
+.cp-status-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: var(--cp-radius-pill);
+  padding: 0.2rem 0.65rem;
+  white-space: nowrap;
+}
+
+.cp-status-badge--draft               { background: #f5f5f5; color: #666; }
+.cp-status-badge--published           { background: var(--cp-success-bg); color: var(--cp-success); }
+.cp-status-badge--closed              { background: #fce7f3; color: #9d174d; }
+.cp-status-badge--submitted           { background: var(--cp-primary-light); color: var(--cp-primary); }
+.cp-status-badge--under_review        { background: var(--cp-warning-bg); color: var(--cp-warning); }
+.cp-status-badge--shortlisted         { background: var(--cp-success-bg); color: var(--cp-success); }
+.cp-status-badge--interview_scheduled { background: var(--cp-info-bg); color: var(--cp-info); }
+.cp-status-badge--rejected            { background: var(--cp-danger-bg); color: var(--cp-danger); }
+.cp-status-badge--hired               { background: #f0fdf4; color: #15803d; }
+
+/* ── Buttons ───────────────────────────────── */
+.cp-btn {
+  border: none;
+  border-radius: var(--cp-radius-md);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--cp-transition), opacity var(--cp-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.cp-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cp-btn--primary {
+  background: var(--cp-primary);
+  color: #fff;
+}
+
+.cp-btn--primary:hover:not(:disabled) {
+  background: var(--cp-primary-hover);
+}
+
+.cp-btn--ghost {
+  background: transparent;
+  color: var(--cp-primary);
+  border: 1px solid var(--cp-primary-border);
+}
+
+.cp-btn--ghost:hover:not(:disabled) {
+  background: var(--cp-primary-light);
+}
+
+.cp-btn--danger {
+  background: var(--cp-danger-bg);
+  color: var(--cp-danger);
+  border: 1px solid var(--cp-danger-border);
+}
+
+.cp-btn--danger:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.cp-btn--lg { padding: 0.7rem 1.5rem; font-size: 1rem; }
+.cp-btn--sm { padding: 0.3rem 0.65rem; font-size: 0.78rem; }
+
+/* ── Misc ──────────────────────────────────── */
+.cp-edu-row {
+  font-size: 0.9rem;
+  color: var(--cp-text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.cp-job-title {
+  display: block;
+  font-weight: 600;
+  color: var(--cp-text-primary);
+}
+
+.cp-job-dept {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--cp-text-muted);
+}
+
+.cp-action-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}

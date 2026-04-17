@@ -1,0 +1,68 @@
+<ng-container *ngIf="job$ | async as job; else loading">
+  <div class="cp-detail-layout">
+
+    <button class="cp-btn cp-btn--ghost cp-back-btn" (click)="goBack()">
+      ← Back to jobs
+    </button>
+
+    <div class="cp-detail-card">
+
+      <div class="cp-detail-header">
+        <div>
+          <h1 class="cp-detail-title">{{ job.title }}</h1>
+          <p class="cp-detail-designation">{{ job.designation }}</p>
+          <div class="cp-card__meta">
+            <span>{{ job.department }}</span>
+            <span class="cp-dot"></span>
+            <span>{{ job.location }}</span>
+            <span class="cp-dot"></span>
+            <span>{{ job.experienceMin }}–{{ job.experienceMax }} yrs exp</span>
+            <span class="cp-dot"></span>
+            <span>{{ job.employmentType | titlecase }}</span>
+          </div>
+        </div>
+        <button class="cp-btn cp-btn--primary cp-btn--lg" (click)="applyNow(job.id)">
+          Apply Now
+        </button>
+      </div>
+
+      <div class="cp-skill-tags" style="margin: 1rem 0">
+        <span class="cp-tag" *ngFor="let skill of job.skills">{{ skill }}</span>
+      </div>
+
+      <section class="cp-detail-section">
+        <h2>About the role</h2>
+        <p>{{ job.description }}</p>
+      </section>
+
+      <section class="cp-detail-section">
+        <h2>Responsibilities</h2>
+        <ul>
+          <li *ngFor="let r of job.responsibilities">{{ r }}</li>
+        </ul>
+      </section>
+
+      <section class="cp-detail-section">
+        <h2>Requirements</h2>
+        <ul>
+          <li *ngFor="let r of job.requirements">{{ r }}</li>
+        </ul>
+      </section>
+
+      <div class="cp-detail-footer" *ngIf="job.salary">
+        <span class="cp-salary">
+          {{ job.salary.currency }}
+          {{ job.salary.min | number }} – {{ job.salary.max | number }} per year
+        </span>
+        <button class="cp-btn cp-btn--primary cp-btn--lg" (click)="applyNow(job.id)">
+          Apply Now
+        </button>
+      </div>
+
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #loading>
+  <div class="cp-loading">Loading job details...</div>
+</ng-template>

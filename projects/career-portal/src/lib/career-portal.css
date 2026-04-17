@@ -1,0 +1,9 @@
+@import './styles/variables.css';
+@import './styles/reset.css';
+@import './styles/layout.css';
+@import './styles/components.css';
+@import './styles/forms.css';
+@import './styles/table.css';
+@import './styles/upload.css';
+
+/* main file styles here */

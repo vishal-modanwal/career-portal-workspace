@@ -1,0 +1,50 @@
+<div class="cp-filter-panel" [formGroup]="form">
+
+
+
+  <div class="cp-filter-group">
+    <label class="cp-label">Designation</label>
+    <select class="cp-input" formControlName="designation">
+      <option value="">All designations</option>
+      <option *ngFor="let d of designations" [value]="d">{{ d }}</option>
+    </select>
+  </div>
+  
+
+  <div class="cp-filter-group">
+    <label class="cp-label">Employment type</label>
+    <select class="cp-input" formControlName="employmentType">
+      <option value="">All types</option>
+      <option *ngFor="let t of employmentTypes" [value]="t.value">{{ t.label }}</option>
+    </select>
+  </div>
+
+  <div class="cp-filter-group">
+    <label class="cp-label">Experience (years)</label>
+    <div class="cp-range-row">
+      <input class="cp-input" type="number" formControlName="experienceMin"
+             placeholder="Min" min="0" max="30" />
+      <span>to</span>
+      <input class="cp-input" type="number" formControlName="experienceMax"
+             placeholder="Max" min="0" max="30" />
+    </div>
+  </div>
+
+  <div class="cp-filter-group">
+    <label class="cp-label">Skills</label>
+    <div class="cp-skill-tags">
+      <span
+        *ngFor="let skill of allSkills"
+        class="cp-tag"
+        [class.cp-tag--active]="isSkillSelected(skill)"
+        (click)="toggleSkill(skill)">
+        {{ skill }}
+      </span>
+    </div>
+  </div>
+
+  <button class="cp-btn cp-btn--ghost" type="button" (click)="reset()">
+    Clear filters
+  </button>
+
+</div>

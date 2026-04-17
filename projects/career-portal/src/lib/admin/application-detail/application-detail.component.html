@@ -1,0 +1,82 @@
+<div class="cp-detail-layout" *ngIf="application$ | async as app; else loading">
+  <button class="cp-btn cp-btn--ghost cp-back-btn" (click)="goBack()">
+    ← Back to applications
+  </button>
+
+  <div class="cp-detail-card">
+    <div class="cp-detail-header">
+      <div>
+        <h1 class="cp-detail-title">
+          {{ app.applicant.firstName }} {{ app.applicant.lastName }}
+        </h1>
+        <p class="cp-detail-designation">{{ app.applicant.currentDesignation }}</p>
+        <div class="cp-card__meta">
+          <span>{{ app.applicant.email }}</span>
+          <span class="cp-dot"></span>
+          <span>{{ app.applicant.phone }}</span>
+          <span class="cp-dot"></span>
+          <span>{{ app.applicant.totalExperience }} yrs experience</span>
+        </div>
+      </div>
+      <span class="cp-status-badge cp-status-badge--{{ app.status }}">
+        {{ statusLabel(app.status) }}
+      </span>
+    </div>
+
+    <div class="cp-skill-tags" style="margin: 1rem 0">
+      <span class="cp-tag" *ngFor="let s of app.applicant.skills">{{ s }}</span>
+    </div>
+
+    <section class="cp-detail-section" *ngIf="app.applicant.education.length > 0">
+      <h2>Education</h2>
+      <div *ngFor="let e of app.applicant.education" class="cp-edu-row">
+        <span>{{ e.degree }}</span>
+        <span *ngIf="e.institution"> — {{ e.institution }}</span>
+        <span *ngIf="e.yearOfPassing"> ({{ e.yearOfPassing }})</span>
+      </div>
+    </section>
+
+    <section class="cp-detail-section" *ngIf="app.coverNote">
+      <h2>Cover note</h2>
+      <p>{{ app.coverNote }}</p>
+    </section>
+
+    <section class="cp-detail-section">
+      <h2>Update status</h2>
+      <div class="cp-form-grid">
+        <div class="cp-form-group">
+          <label class="cp-label">Status</label>
+          <select class="cp-input" [value]="app.status"
+            (change)="updateStatus(app.id, $any($event.target).value)">
+            <option *ngFor="let s of statuses" [value]="s">
+              {{ statusLabel(s) }}
+            </option>
+          </select>
+        </div>
+        <div class="cp-form-group">
+          <label class="cp-label">Admin notes</label>
+         <input class="cp-input"
+  [value]="adminNotes"
+  (input)="adminNotes = $any($event.target).value"
+  placeholder="Internal notes about this applicant" />
+        </div>
+      </div>
+      <div class="cp-form-actions" style="margin-top: 1rem">
+        <button class="cp-btn cp-btn--primary"
+          (click)="scheduleInterview(app.id)"
+          [disabled]="saving">
+          Schedule Interview
+        </button>
+        <button class="cp-btn cp-btn--ghost"
+          (click)="updateStatus(app.id, 'rejected')"
+          [disabled]="saving">
+          Reject
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="cp-loading">Loading application...</div>
+</ng-template>

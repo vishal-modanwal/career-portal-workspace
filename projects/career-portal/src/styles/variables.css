@@ -1,0 +1,52 @@
+:root {
+  /* Brand colors */
+  --cp-primary:         #4f46e5;
+  --cp-primary-hover:   #4338ca;
+  --cp-primary-light:   #eef2ff;
+  --cp-primary-border:  #d4d0fc;
+
+  /* Semantic colors */
+  --cp-success:         #0a7a45;
+  --cp-success-bg:      #e8fdf2;
+  --cp-warning:         #b35c00;
+  --cp-warning-bg:      #fff7e6;
+  --cp-danger:          #dc2626;
+  --cp-danger-bg:       #fef2f2;
+  --cp-danger-border:   #fecaca;
+  --cp-info:            #0369a1;
+  --cp-info-bg:         #e0f2fe;
+
+  /* Neutrals */
+  --cp-text-primary:    #1a1a2e;
+  --cp-text-secondary:  #555555;
+  --cp-text-muted:      #888888;
+  --cp-text-hint:       #aaaaaa;
+
+  /* Surfaces */
+  --cp-bg-page:         #f4f6fb;
+  --cp-bg-card:         #ffffff;
+  --cp-bg-input:        #ffffff;
+  --cp-bg-table-head:   #f8f9fc;
+
+  /* Borders */
+  --cp-border:          #e8eaf0;
+  --cp-border-input:    #dde1ea;
+  --cp-border-focus:    #4f46e5;
+
+  /* Typography */
+  --cp-font:            'Segoe UI', system-ui, -apple-system, sans-serif;
+  --cp-font-size:       15px;
+  --cp-line-height:     1.6;
+
+  /* Spacing / radius */
+  --cp-radius-sm:       6px;
+  --cp-radius-md:       8px;
+  --cp-radius-lg:       12px;
+  --cp-radius-pill:     20px;
+
+  /* Shadow */
+  --cp-shadow-card:     0 4px 20px rgba(0, 0, 0, 0.08);
+
+  /* Transition */
+  --cp-transition:      0.15s ease;
+}

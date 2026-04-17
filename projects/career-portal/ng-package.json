@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/career-portal",
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  },
+  "assets": [
+      "src/styles.css"
+  ],
+  "allowedNonPeerDependencies": ["uuid"]
+}

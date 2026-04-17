@@ -1,0 +1,27 @@
+<div class="cp-board-layout">
+
+  <aside class="cp-board-sidebar">
+    <h2 class="cp-sidebar-title">Filter Jobs</h2>
+    <cp-job-filter (filterChange)="onFilterChange($event)"></cp-job-filter>
+  </aside>
+
+  <main class="cp-board-main">
+    <div class="cp-board-header">
+      <h1 class="cp-board-heading">Open Positions</h1>
+      <span class="cp-result-count">{{ totalCount }} job(s) found</span>
+    </div>
+
+    <ng-container *ngIf="jobs$ | async as jobs">
+      <div class="cp-job-grid" *ngIf="jobs.length > 0; else noJobs">
+        <cp-job-card *ngFor="let job of jobs" [job]="job"></cp-job-card>
+      </div>
+      <ng-template #noJobs>
+        <div class="cp-empty-state">
+          <p>No jobs match your filters.</p>
+          <p>Try adjusting your search criteria.</p>
+        </div>
+      </ng-template>
+    </ng-container>
+  </main>
+
+</div>

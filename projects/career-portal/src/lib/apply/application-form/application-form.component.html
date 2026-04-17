@@ -1,0 +1,96 @@
+<div class="cp-detail-layout">
+  <div class="cp-detail-card">
+    <h1 class="cp-detail-title">Your Application</h1>
+    <p class="cp-detail-designation">Review and complete your details below</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <div class="cp-form-grid">
+        <div class="cp-form-group">
+          <label class="cp-label">First name *</label>
+          <input class="cp-input" formControlName="firstName" />
+          <span class="cp-error"
+            *ngIf="form.get('firstName')?.touched && form.get('firstName')?.invalid">
+            Required
+          </span>
+        </div>
+
+        <div class="cp-form-group">
+          <label class="cp-label">Last name *</label>
+          <input class="cp-input" formControlName="lastName" />
+        </div>
+
+        <div class="cp-form-group">
+          <label class="cp-label">Email *</label>
+          <input class="cp-input" type="email" formControlName="email" />
+          <span class="cp-error"
+            *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+            Valid email required
+          </span>
+        </div>
+
+        <div class="cp-form-group">
+          <label class="cp-label">Phone *</label>
+          <input class="cp-input" formControlName="phone" />
+        </div>
+
+        <div class="cp-form-group">
+          <label class="cp-label">Current designation</label>
+          <input class="cp-input" formControlName="currentDesignation"
+            placeholder="e.g. Frontend Developer" />
+        </div>
+
+        <div class="cp-form-group">
+          <label class="cp-label">Total experience (years) *</label>
+          <input class="cp-input" type="number" formControlName="totalExperience" min="0" />
+        </div>
+      </div>
+
+      <div class="cp-form-group cp-form-group--full">
+        <label class="cp-label">Skills</label>
+        <div class="cp-skill-tags" style="margin-bottom: 0.5rem">
+          <span class="cp-tag cp-tag--active" *ngFor="let s of skillsArray">
+            {{ s }}
+            <span class="cp-tag-remove" (click)="removeSkill(s)">×</span>
+          </span>
+        </div>
+        <input class="cp-input" placeholder="Type skill and press Enter"
+          (keydown.enter)="addSkill($event); $event.preventDefault()" />
+      </div>
+
+      <div class="cp-form-group cp-form-group--full">
+        <label class="cp-label">Education</label>
+        <div formArrayName="education">
+          <div *ngFor="let edu of education.controls; let i = index"
+               [formGroupName]="i" class="cp-edu-form-row">
+            <input class="cp-input" formControlName="degree"
+              placeholder="Degree (e.g. B.Tech)" />
+            <input class="cp-input" formControlName="institution"
+              placeholder="Institution" />
+            <input class="cp-input" type="number" formControlName="yearOfPassing"
+              placeholder="Year" />
+            <button type="button" class="cp-btn cp-btn--danger cp-btn--sm"
+              (click)="removeEducation(i)">×</button>
+          </div>
+        </div>
+        <button type="button" class="cp-btn cp-btn--ghost cp-btn--sm"
+          (click)="addEducation()">+ Add education</button>
+      </div>
+
+      <div class="cp-form-group cp-form-group--full">
+        <label class="cp-label">Cover note</label>
+        <textarea class="cp-input cp-textarea" formControlName="coverNote"
+          placeholder="Tell us why you're a great fit for this role..."
+          rows="4"></textarea>
+      </div>
+
+      <div class="cp-form-actions">
+        <button type="submit" class="cp-btn cp-btn--primary cp-btn--lg"
+          [disabled]="submitting">
+          {{ submitting ? 'Submitting...' : 'Submit Application' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

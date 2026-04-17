@@ -1,0 +1,19 @@
+/* You can add global styles to this file, and also import other style files */
+/* import library styles */
+
+
+/* theme overrides — change these to match your brand */
+
+
+
+:root {
+  --cp-primary:        #4f46e5;
+  --cp-primary-hover:  #4338ca;
+  --cp-font:           'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--cp-bg-page);
+}
+

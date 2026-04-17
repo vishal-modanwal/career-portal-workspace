@@ -1,0 +1,48 @@
+<div class="cp-detail-layout">
+  <div class="cp-detail-card cp-upload-card">
+    <h1 class="cp-detail-title">Upload your resume</h1>
+    <p class="cp-upload-subtitle">
+      We'll auto-fill your basic details. You can review and edit everything before submitting.
+    </p>
+
+    <div
+      class="cp-dropzone"
+      [class.cp-dropzone--active]="dragOver"
+      [class.cp-dropzone--parsing]="parsing"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave()"
+      (drop)="onDrop($event)">
+
+      <div class="cp-dropzone__icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+
+      <p class="cp-dropzone__text" *ngIf="!parsing">
+        Drag & drop your resume here, or
+        <label class="cp-dropzone__browse">
+          browse
+          <input type="file" accept=".pdf,.txt" (change)="onFileSelect($event)" hidden />
+        </label>
+      </p>
+
+      <p class="cp-dropzone__text" *ngIf="parsing">
+        Parsing your resume...
+      </p>
+
+      <p class="cp-dropzone__hint">Supports PDF and TXT</p>
+    </div>
+
+    <p class="cp-error" *ngIf="error">{{ error }}</p>
+
+    <div class="cp-upload-footer">
+      <button class="cp-btn cp-btn--ghost" (click)="skipUpload()">
+        Skip — fill form manually
+      </button>
+    </div>
+  </div>
+</div>

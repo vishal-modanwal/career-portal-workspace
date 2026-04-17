@@ -1,0 +1,68 @@
+<div class="cp-admin-layout">
+  <div class="cp-admin-header">
+    <h1 class="cp-admin-title">Job Postings</h1>
+    <button class="cp-btn cp-btn--primary" (click)="createJob()">
+      + New Job
+    </button>
+  </div>
+
+  <div class="cp-table-wrapper" *ngIf="jobs$ | async as jobs">
+    <table class="cp-table" *ngIf="jobs.length > 0; else empty">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Designation</th>
+          <th>Location</th>
+          <th>Type</th>
+          <th>Experience</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let job of jobs">
+          <td>
+            <span class="cp-job-title">{{ job.title }}</span>
+            <span class="cp-job-dept">{{ job.department }}</span>
+          </td>
+          <td>{{ job.designation }}</td>
+          <td>{{ job.location }}</td>
+          <td>{{ job.employmentType | titlecase }}</td>
+          <td>{{ job.experienceMin }}–{{ job.experienceMax }} yrs</td>
+          <td>
+            <span class="cp-status-badge cp-status-badge--{{ job.status }}">
+              {{ job.status | titlecase }}
+            </span>
+          </td>
+          <td>
+            <div class="cp-action-row">
+              <button class="cp-btn cp-btn--ghost cp-btn--sm"
+                (click)="editJob(job.id)">Edit</button>
+              <button class="cp-btn cp-btn--ghost cp-btn--sm"
+                (click)="viewApplications(job.id)">Applications</button>
+              <button
+                class="cp-btn cp-btn--ghost cp-btn--sm"
+                *ngIf="job.status !== 'published'"
+                (click)="updateStatus(job.id, 'published')">Publish</button>
+              <button
+                class="cp-btn cp-btn--ghost cp-btn--sm"
+                *ngIf="job.status === 'published'"
+                (click)="updateStatus(job.id, 'closed')">Close</button>
+              <button class="cp-btn cp-btn--danger cp-btn--sm"
+                (click)="deleteJob(job.id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #empty>
+      <div class="cp-empty-state">
+        <p>No jobs yet.</p>
+        <button class="cp-btn cp-btn--primary" (click)="createJob()">
+          Create your first job
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

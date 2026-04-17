@@ -1,0 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cp-font);
+  font-size: var(--cp-font-size);
+  line-height: var(--cp-line-height);
+  color: var(--cp-text-primary);
+  background: var(--cp-bg-page);
+}

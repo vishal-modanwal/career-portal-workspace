@@ -1,0 +1,72 @@
+/* ── Upload card ───────────────────────────── */
+.cp-upload-card {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cp-upload-subtitle {
+  color: var(--cp-text-secondary);
+  margin: 0.5rem 0 2rem;
+  line-height: 1.6;
+}
+
+.cp-dropzone {
+  border: 2px dashed var(--cp-primary-border);
+  border-radius: var(--cp-radius-lg);
+  padding: 3rem 2rem;
+  background: var(--cp-primary-light);
+  transition: border-color var(--cp-transition), background var(--cp-transition);
+  cursor: pointer;
+}
+
+.cp-dropzone--active {
+  border-color: var(--cp-primary);
+  background: #e0e0ff;
+}
+
+.cp-dropzone--parsing {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.cp-dropzone__icon {
+  color: #a5b4fc;
+  margin-bottom: 1rem;
+}
+
+.cp-dropzone__text {
+  font-size: 0.95rem;
+  color: var(--cp-text-secondary);
+  margin: 0 0 0.5rem;
+}
+
+.cp-dropzone__browse {
+  color: var(--cp-primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.cp-dropzone__hint {
+  font-size: 0.78rem;
+  color: var(--cp-text-hint);
+  margin: 0;
+}
+
+.cp-upload-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* ── Success card ──────────────────────────── */
+.cp-success-card {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.cp-success-icon {
+  margin-bottom: 1.5rem;
+}

@@ -1,0 +1,69 @@
+<div class="cp-admin-layout">
+  <div class="cp-admin-header">
+    <h1 class="cp-admin-title">Applications</h1>
+    <div *ngIf="jobs$ | async as jobs">
+      <select class="cp-input" (change)="filterByJob($any($event.target).value)">
+        <option value="">All jobs</option>
+        <option *ngFor="let j of jobs" [value]="j.id"
+          [selected]="j.id === selectedJobId">
+          {{ j.title }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cp-table-wrapper" *ngIf="applications$ | async as apps">
+    <table class="cp-table" *ngIf="apps.length > 0; else empty">
+      <thead>
+        <tr>
+          <th>Applicant</th>
+          <th>Email</th>
+          <th>Experience</th>
+          <th>Skills</th>
+          <th>Applied on</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let app of apps">
+          <td>
+            <span class="cp-job-title">
+              {{ app.applicant.firstName }} {{ app.applicant.lastName }}
+            </span>
+            <span class="cp-job-dept">{{ app.applicant.currentDesignation }}</span>
+          </td>
+          <td>{{ app.applicant.email }}</td>
+          <td>{{ app.applicant.totalExperience }} yrs</td>
+          <td>
+            <div class="cp-skill-tags cp-skill-tags--sm">
+              <span class="cp-tag" *ngFor="let s of app.applicant.skills.slice(0,3)">
+                {{ s }}
+              </span>
+            </div>
+          </td>
+          <td>{{ app.appliedAt | date:'mediumDate' }}</td>
+          <td>
+            <select class="cp-input cp-input--sm"
+              [value]="app.status"
+              (change)="updateStatus(app.id, $any($event.target).value)">
+              <option *ngFor="let s of statuses" [value]="s">
+                {{ statusLabel(s) }}
+              </option>
+            </select>
+          </td>
+          <td>
+            <button class="cp-btn cp-btn--ghost cp-btn--sm"
+              (click)="viewDetail(app.id)">View</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #empty>
+      <div class="cp-empty-state">
+        <p>No applications yet.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

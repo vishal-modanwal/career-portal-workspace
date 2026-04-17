@@ -1,0 +1,12 @@
+{
+  "name": "career-portal",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^13.0.0",
+    "@angular/core": "^13.0.0",
+    "uuid": "^8.3.2",
+    "pdfjs-dist": "*"
+  },
+  "dependencies": {},
+  "allowedNonPeerDependencies": []
+}
