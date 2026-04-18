@@ -1,5 +1,8 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": false
+  },
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
@@ -66,9 +69,12 @@
     "output": "assets/career-portal/"
   }
 ],
-            "styles": [
-              "projects/career-portal-demo/src/styles.css"
-            ],
+            
+             "styles": [
+  "dist/career-portal/styles/career-portal.css",
+  "projects/career-portal-demo/src/styles.css"
+]
+            ,
             "scripts": []
           },
           "configurations": {
