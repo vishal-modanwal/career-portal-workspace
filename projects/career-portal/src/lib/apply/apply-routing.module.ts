@@ -5,8 +5,7 @@ import { ApplicationFormComponent } from './application-form/application-form.co
 import { ApplySuccessComponent } from './apply-success/apply-success.component';
 
 const routes: Routes = [
-  { path: '', component: ResumeUploadComponent },
-  { path: 'form', component: ApplicationFormComponent },
+  { path: '', component: ApplicationFormComponent },
   { path: 'success', component: ApplySuccessComponent },
 ];
 
