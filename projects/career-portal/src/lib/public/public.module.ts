@@ -14,5 +14,11 @@ import { JobDetailComponent } from './job-details/job-details.component';
     JobFilterComponent,
     JobDetailComponent,
   ],
+   exports: [   // 👈 ADD THIS
+    JobBoardComponent,
+    JobCardComponent,
+    JobFilterComponent,
+    JobDetailComponent
+  ]
 })
 export class PublicModule {}

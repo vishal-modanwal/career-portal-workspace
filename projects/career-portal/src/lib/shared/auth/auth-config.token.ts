@@ -4,6 +4,7 @@ export interface CareerAuthConfig {
   role: 'admin' | 'applicant' | 'guest';
   userId?: string;
   token?: string;
+  apiUrl?: string;   // ← ADD KARO
 }
 
 export const CAREER_AUTH_CONFIG =

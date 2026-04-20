@@ -1,36 +1,40 @@
-<div class="cp-card" (click)="viewDetail()">
+<!-- Poori template ko ngIf se wrap karo -->
+<div class="cp-card" (click)="viewDetail()" *ngIf="job">
+
   <div class="cp-card__header">
-    <h3 class="cp-card__title">{{ job.title }}</h3>
-    <span class="cp-badge cp-badge--{{ job.employmentType }}">
-      {{ job.employmentType | titlecase }}
+    <h3 class="cp-card__title">{{ job?.title }}</h3>
+    <span class="cp-badge cp-badge--{{ job?.employmentType }}">
+      {{ job?.employmentType | titlecase }}
     </span>
   </div>
 
-  <p class="cp-card__designation">{{ job.designation }}</p>
+  <p class="cp-card__designation">{{ job?.designation }}</p>
 
   <div class="cp-card__meta">
-    <span>{{ job.department }}</span>
+    <span>{{ job?.department }}</span>
     <span class="cp-dot"></span>
-    <span>{{ job.location }}</span>
+    <span>{{ job?.location }}</span>
     <span class="cp-dot"></span>
-    <span>{{ job.experienceMin }}–{{ job.experienceMax }} yrs</span>
+    <span>{{ job?.experienceMin }}–{{ job?.experienceMax }} yrs</span>
   </div>
 
   <div class="cp-skill-tags cp-skill-tags--sm">
-    <span class="cp-tag" *ngFor="let skill of job.skills.slice(0, 4)">
+    <span class="cp-tag" *ngFor="let skill of job?.skills?.slice(0, 4)">
       {{ skill }}
     </span>
-    <span class="cp-tag cp-tag--more" *ngIf="job.skills.length > 4">
-      +{{ job.skills.length - 4 }} more
-    </span>
+ <span class="cp-tag cp-tag--more" *ngIf="(job?.skills?.length || 0) > 4">
+  +{{ (job?.skills?.length || 0) - 4 }} more
+</span>
   </div>
 
   <div class="cp-card__footer">
     <span class="cp-card__date">
-      Posted {{ job.createdAt | date:'mediumDate' }}
+      Posted {{ job?.createdAt | date:'mediumDate' }}
     </span>
-    <button class="cp-btn cp-btn--primary" (click)="viewDetail(); $event.stopPropagation()">
+    <button class="cp-btn cp-btn--primary"
+      (click)="viewDetail(); $event.stopPropagation()">
       View Job
     </button>
   </div>
+
 </div>

@@ -5,6 +5,7 @@ import { Job } from '../../shared/models/job.model';
 @Component({
   selector: 'cp-job-card',
   templateUrl: './job-card.component.html',
+  styleUrls: ['./job-card.component.css']
 })
 export class JobCardComponent {
   @Input() job!: Job;
@@ -12,6 +13,7 @@ export class JobCardComponent {
   constructor(private router: Router) {}
 
   viewDetail(): void {
+    if (!this.job?.id) return;   
     this.router.navigate(['jobs', this.job.id]);
   }
 }

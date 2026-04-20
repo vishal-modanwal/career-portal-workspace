@@ -116,4 +116,6 @@ export class ResumeParserService {
     });
     return education;
   }
+
+  
 }
