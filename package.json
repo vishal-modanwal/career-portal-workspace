@@ -1,14 +1,12 @@
 {
   "name": "career-portal-workspace",
   "version": "0.0.0",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "build:lib": "ng build career-portal && xcopy projects\\career-portal\\src\\styles dist\\career-portal\\styles /E /I /Y"
-  },
+ "scripts": {
+  "build": "ng build",
+  "watch": "ng build --watch --configuration development",
+  "build:lib": "ng build career-portal && xcopy projects\\career-portal\\src\\styles dist\\career-portal\\styles /E /I /Y",
+  "build:lib:watch": "ng build career-portal --watch & cpx \"projects/career-portal/src/styles/**/*\" \"dist/career-portal/styles\" --watch"
+},
   "private": true,
   "dependencies": {
     "@angular/animations": "~13.3.0",
@@ -31,6 +29,7 @@
     "@types/jasmine": "~3.10.0",
     "@types/node": "^12.11.1",
     "@types/uuid": "^8.3.4",
+    "cpx2": "^8.0.2",
     "jasmine-core": "~4.0.0",
     "karma": "~6.3.0",
     "karma-chrome-launcher": "~3.1.0",

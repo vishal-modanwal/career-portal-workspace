@@ -14,6 +14,12 @@ export class ApplicationFormComponent implements OnInit {
   submitting = false;
   prefilled: Partial<Applicant> = {};
 
+  // Resume state
+  selectedFile: File | null = null;   // file chosen but not uploaded
+  resumeFile: File | null = null;     // file actually uploaded
+  resumeUploaded = false;
+  resumeError = false;
+
   constructor(
     private fb: FormBuilder,
     private appService: ApplicationService,
@@ -42,8 +48,8 @@ export class ApplicationFormComponent implements OnInit {
 
   addEducation(): void {
     this.education.push(this.fb.group({
-      degree:       ['', Validators.required],
-      institution:  [''],
+      degree:        ['', Validators.required],
+      institution:   [''],
       yearOfPassing: [null],
     }));
   }
@@ -67,13 +73,58 @@ export class ApplicationFormComponent implements OnInit {
     });
   }
 
+  // Step 1 — file explorer se file choose hogi, sirf selectedFile set hoga
+  onResumeSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.selectedFile = file;
+    this.resumeUploaded = false;
+    this.resumeFile = null;
+  }
+
+  // Step 2 — Upload Resume button click hone pr resumeFile set hoga
+  uploadResume(): void {
+    if (!this.selectedFile) return;
+    this.resumeFile = this.selectedFile;
+    this.resumeUploaded = true;
+    this.resumeError = false;
+  }
+
+  // Remove — sab reset
+  removeResume(): void {
+    this.selectedFile = null;
+    this.resumeFile = null;
+    this.resumeUploaded = false;
+  }
+
   submit(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    this.form.markAllAsTouched();
+
+    if (!this.resumeFile) {
+      this.resumeError = true;
+    }
+
+    if (this.form.invalid || !this.resumeFile) {
       return;
     }
+
     this.submitting = true;
     const val = this.form.value;
+
+    const formData = new FormData();
+    formData.append('resume', this.resumeFile);
+    formData.append('jobId', this.jobId);
+    formData.append('coverNote', val.coverNote ?? '');
+    formData.append('applicant', JSON.stringify({
+      firstName:          val.firstName,
+      lastName:           val.lastName,
+      email:              val.email,
+      phone:              val.phone,
+      currentDesignation: val.currentDesignation,
+      totalExperience:    val.totalExperience,
+      skills:             val.skills,
+      education:          val.education,
+    }));
 
     this.appService.submit({
       jobId: this.jobId,
@@ -105,7 +156,7 @@ export class ApplicationFormComponent implements OnInit {
       totalExperience:    [p.totalExperience ?? 0, Validators.required],
       skills:             [p.skills ?? []],
       coverNote:          [''],
-      education:          this.fb.array(
+      education: this.fb.array(
         p.education?.map(e =>
           this.fb.group({
             degree:        [e.degree],

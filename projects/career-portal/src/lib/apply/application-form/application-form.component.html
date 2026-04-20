@@ -46,6 +46,7 @@
         </div>
       </div>
 
+      <!-- Skills -->
       <div class="cp-form-group cp-form-group--full">
         <label class="cp-label">Skills</label>
         <div class="cp-skill-tags" style="margin-bottom: 0.5rem">
@@ -58,6 +59,7 @@
           (keydown.enter)="addSkill($event); $event.preventDefault()" />
       </div>
 
+      <!-- Education -->
       <div class="cp-form-group cp-form-group--full">
         <label class="cp-label">Education</label>
         <div formArrayName="education">
@@ -77,8 +79,55 @@
           (click)="addEducation()">+ Add education</button>
       </div>
 
-      <cp-resume-upload></cp-resume-upload>
+      
+     <!-- Resume Upload -->
+<div class="cp-form-group cp-form-group--full">
+  <label class="cp-label">Resume *</label>
 
+  <div class="cp-resume-upload-row">
+    <input
+      type="file"
+      accept=".pdf,.doc,.docx"
+      style="display: none"
+      (change)="onResumeSelected($event)"
+      #resumeInput
+    />
+
+    <!-- Click krne pr file explorer open hoga -->
+    <input
+      class="cp-input cp-resume-text-input"
+      [value]="selectedFile ? selectedFile.name : ''"
+      placeholder="Click to choose file..."
+      readonly
+      (click)="resumeInput.click()"
+      style="cursor: pointer"
+    />
+
+    <!-- Upload button — file select hone ke baad active hoga -->
+    <button
+      type="button"
+      class="cp-btn cp-btn--ghost"
+      [disabled]="!selectedFile || resumeUploaded"
+      (click)="uploadResume()"
+    >
+      {{ resumeUploaded ? '✓ Uploaded' : 'Upload Resume' }}
+    </button>
+
+    <!-- Remove button -->
+    <button
+      *ngIf="resumeUploaded"
+      type="button"
+      class="cp-btn cp-btn--danger cp-btn--sm"
+      (click)="removeResume()"
+    >
+      ×
+    </button>
+  </div>
+
+  <span class="cp-error" *ngIf="resumeError">Resume is required</span>
+</div>
+
+      <!-- Cover note -->
       <div class="cp-form-group cp-form-group--full">
         <label class="cp-label">Cover note</label>
         <textarea class="cp-input cp-textarea" formControlName="coverNote"
