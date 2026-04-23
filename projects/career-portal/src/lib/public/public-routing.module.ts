@@ -4,8 +4,13 @@ import { JobBoardComponent } from './job-board/job-board.component';
 import { JobDetailComponent } from './job-details/job-details.component';
 
 const routes: Routes = [
-  { path: '', component: JobBoardComponent },
-  { path: ':id', component: JobDetailComponent },
+  {
+    path: 'jobs',          // ← '' se 'jobs' karo
+    children: [
+      { path: '',    component: JobBoardComponent },
+      { path: ':id', component: JobDetailComponent },
+    ]
+  }
 ];
 
 @NgModule({

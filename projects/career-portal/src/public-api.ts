@@ -27,6 +27,7 @@ export * from './lib/public/job-details/job-details.component';
 
 // ─── Admin Components ────────────────────────────
 export * from './lib/admin/job-list/job-list.component';
+export * from './lib/admin/admin-login/admin-login.component'; 
 export * from './lib/admin/job-form/job-form.component';
 export * from './lib/admin/applications-list/applications-list.component';
 export * from './lib/admin/application-detail/application-detail.component';

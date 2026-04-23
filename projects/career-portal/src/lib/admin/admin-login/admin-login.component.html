@@ -1,0 +1,42 @@
+<div class="cp-login-wrapper">
+  <div class="cp-login-card">
+
+    <div class="cp-login-logo">
+      <h2 class="cp-login-title">Admin Portal</h2>
+      <p class="cp-login-sub">Sign in to manage jobs and applications</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+
+      <div class="cp-form-group">
+        <label class="cp-label">Email</label>
+        <input class="cp-input" type="email"
+          formControlName="email"
+          placeholder="admin@company.com" />
+        <span class="cp-error"
+          *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          Valid email required
+        </span>
+      </div>
+
+      <div class="cp-form-group">
+        <label class="cp-label">Password</label>
+        <input class="cp-input" type="password"
+          formControlName="password"
+          placeholder="••••••••" />
+        <span class="cp-error"
+          *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+          Password required
+        </span>
+      </div>
+
+      <span class="cp-error" *ngIf="error">{{ error }}</span>
+
+      <button class="cp-btn cp-btn--primary cp-btn--lg"
+        type="submit" [disabled]="loading || form.invalid">
+        {{ loading ? 'Signing in...' : 'Sign In' }}
+      </button>
+
+    </form>
+  </div>
+</div>

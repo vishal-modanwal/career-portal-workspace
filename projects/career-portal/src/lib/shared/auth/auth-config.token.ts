@@ -1,14 +1,15 @@
 import { InjectionToken } from '@angular/core';
 
 export interface CareerAuthConfig {
-  role: 'admin' | 'applicant' | 'guest';
-  userId?: string;
-  token?: string;
-  apiUrl?: string;   // ← ADD KARO
+  apiUrl: string;
+  adminPath?: string;
 }
 
 export const CAREER_AUTH_CONFIG =
   new InjectionToken<CareerAuthConfig>('CAREER_AUTH_CONFIG', {
     providedIn: 'root',
-    factory: () => ({ role: 'guest' }),
+    factory: () => ({
+      apiUrl: 'http://localhost:3000',
+      adminPath: '/admin'
+    }),
   });

@@ -1,21 +1,17 @@
-// shared/guards/admin.guard.ts
-import { Injectable, Inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
-import { CAREER_AUTH_CONFIG, CareerAuthConfig } from '../auth/auth-config.token';
 
 @Injectable({ providedIn: 'root' })
 export class AdminGuard implements CanActivate {
 
-  constructor(
-    @Inject(CAREER_AUTH_CONFIG) private config: CareerAuthConfig,
-    private router: Router
-  ) {}
+  constructor(private router: Router) {}
 
   canActivate(): boolean {
-    if (this.config.role === 'admin') {
+    const token = localStorage.getItem('admin_token');
+    if (token) {
       return true;
     }
-    this.router.navigate(['/jobs']);
+    this.router.navigate(['/admin/login']);
     return false;
   }
 }

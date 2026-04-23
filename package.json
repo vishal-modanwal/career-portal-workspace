@@ -1,12 +1,12 @@
 {
   "name": "career-portal-workspace",
   "version": "0.0.0",
- "scripts": {
-  "build": "ng build",
-  "watch": "ng build --watch --configuration development",
-  "build:lib": "ng build career-portal && xcopy projects\\career-portal\\src\\styles dist\\career-portal\\styles /E /I /Y",
-  "build:lib:watch": "ng build career-portal --watch & cpx \"projects/career-portal/src/styles/**/*\" \"dist/career-portal/styles\" --watch"
-},
+  "scripts": {
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "build:lib": "ng build career-portal && xcopy projects\\career-portal\\src\\styles dist\\career-portal\\styles /E /I /Y",
+    "build:lib:watch": "ng build career-portal --watch & cpx \"projects/career-portal/src/styles/**/*\" \"dist/career-portal/styles\" --watch"
+  },
   "private": true,
   "dependencies": {
     "@angular/animations": "~13.3.0",
