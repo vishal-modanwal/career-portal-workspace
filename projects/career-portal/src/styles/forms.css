@@ -135,3 +135,90 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ── Modal (admin dialogs) ───────────────────── */
+.cp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.cp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+.cp-modal__panel {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 28rem;
+  background: var(--cp-bg-card);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-lg);
+  box-shadow: var(--cp-shadow-card);
+  max-height: min(90vh, 32rem);
+  overflow: auto;
+}
+
+.cp-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.cp-modal__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cp-text-primary);
+}
+
+.cp-modal__close {
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--cp-text-muted);
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--cp-radius-sm);
+}
+
+.cp-modal__close:hover {
+  color: var(--cp-text-primary);
+  background: var(--cp-border);
+}
+
+.cp-modal__body {
+  padding: 1.25rem;
+}
+
+.cp-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--cp-border);
+}
+
+.cp-form-error {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--cp-danger);
+}
+
+.cp-form-success {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--cp-success);
+}

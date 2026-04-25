@@ -91,11 +91,13 @@
     <!-- Update Status -->
     <section class="cp-detail-section">
       <h2>Update status</h2>
+      <p class="cp-form-success" *ngIf="statusPatchSuccess">{{ statusPatchSuccess }}</p>
+      <p class="cp-form-error" *ngIf="statusPatchError">{{ statusPatchError }}</p>
       <div class="cp-form-grid">
         <div class="cp-form-group">
           <label class="cp-label">Status</label>
-          <select class="cp-input" [value]="app.status" (change)="updateStatus(app.id, $any($event.target).value)">
-            <option *ngFor="let s of statuses" [value]="s">
+          <select class="cp-input" [ngModel]="app.status" (ngModelChange)="updateStatus(app.id, $event)">
+            <option *ngFor="let s of statuses" [ngValue]="s">
               {{ statusLabel(s) }}
             </option>
           </select>
@@ -107,15 +109,62 @@
         </div>
       </div>
       <div class="cp-form-actions" style="margin-top: 1rem">
-        <button class="cp-btn cp-btn--primary" (click)="scheduleInterview(app.id)" [disabled]="saving">
+        <button type="button" class="cp-btn cp-btn--primary" (click)="openScheduleModal(app)" [disabled]="saving">
           Schedule Interview
         </button>
-        <button class="cp-btn cp-btn--ghost" (click)="updateStatus(app.id, 'rejected')" [disabled]="saving">
+        <button type="button" class="cp-btn cp-btn--ghost" (click)="updateStatus(app.id, 'rejected')" [disabled]="saving">
           Reject
         </button>
       </div>
     </section>
 
+  </div>
+
+  <!-- Schedule interview modal -->
+  <div class="cp-modal-backdrop" *ngIf="showScheduleModal" (click)="closeScheduleModal()"></div>
+  <div class="cp-modal" *ngIf="showScheduleModal" role="dialog" aria-modal="true" aria-labelledby="cp-schedule-title">
+    <div class="cp-modal__panel" (click)="$event.stopPropagation()">
+      <div class="cp-modal__header">
+        <h2 id="cp-schedule-title" class="cp-modal__title">Schedule interview</h2>
+        <button type="button" class="cp-modal__close" (click)="closeScheduleModal()" aria-label="Close">×</button>
+      </div>
+      <form [formGroup]="scheduleForm" (ngSubmit)="submitScheduleInterview(app.id)">
+      <div class="cp-modal__body">
+        <p class="cp-text-muted" style="margin-top: 0"><strong>Interview scheduled Details</strong></p>
+        <div class="cp-form-grid">
+          <div class="cp-form-group">
+            <label class="cp-label" for="int-date">Date</label>
+            <input id="int-date" type="date" class="cp-input" formControlName="interviewDate" />
+          </div>
+          <div class="cp-form-group">
+            <label class="cp-label" for="int-time">Time</label>
+            <input id="int-time" type="time" class="cp-input" formControlName="interviewTime" />
+          </div>
+          <div class="cp-form-group cp-form-group--full">
+            <label class="cp-label" for="int-mode">Mode</label>
+            <select id="int-mode" class="cp-input" formControlName="interviewMode" (change)="onInterviewModeChange()">
+              <option *ngFor="let m of interviewModes" [value]="m">{{ m }}</option>
+            </select>
+          </div>
+          <div class="cp-form-group cp-form-group--full" *ngIf="scheduleForm.value.interviewMode === 'Online'">
+            <label class="cp-label" for="int-link">Meeting link</label>
+            <input id="int-link" type="url" class="cp-input" formControlName="interviewLink" placeholder="https://..." />
+          </div>
+          <div class="cp-form-group cp-form-group--full" *ngIf="scheduleForm.value.interviewMode === 'In-person'">
+            <label class="cp-label" for="int-loc">Location</label>
+            <input id="int-loc" type="text" class="cp-input" formControlName="interviewLocation" placeholder="Office address or room" />
+          </div>
+        </div>
+        <p class="cp-form-error" *ngIf="scheduleError">{{ scheduleError }}</p>
+      </div>
+      <div class="cp-modal__footer">
+        <button type="button" class="cp-btn cp-btn--ghost" (click)="closeScheduleModal()" [disabled]="scheduleSaving">Cancel</button>
+        <button type="submit" class="cp-btn cp-btn--primary" [disabled]="scheduleSaving">
+          {{ scheduleSaving ? 'Saving…' : 'Save & schedule' }}
+        </button>
+      </div>
+      </form>
+    </div>
   </div>
 </div>
 

@@ -14,6 +14,7 @@ export * from './lib/shared/models/application.model';
 // ─── Services ────────────────────────────────────
 export * from './lib/shared/services/job.service';
 export * from './lib/shared/services/application.service';
+export * from './lib/shared/services/http-application.service';
 export * from './lib/shared/services/resume-parser.service';
 
 // ─── Guards ──────────────────────────────────────
