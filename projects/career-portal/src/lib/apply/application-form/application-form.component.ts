@@ -29,12 +29,20 @@ export class ApplicationFormComponent implements OnInit {
     const nav = this.router.getCurrentNavigation();
     this.prefilled = nav?.extras?.state?.['applicant'] ?? {};
     this.jobId = nav?.extras?.state?.['jobId'] ?? '';
+    // #region agent log
+    fetch('http://127.0.0.1:7733/ingest/0f69e2c1-3d46-4f1c-8202-5fd142567e69',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'064a78'},body:JSON.stringify({sessionId:'064a78',runId:'pre-fix',hypothesisId:'H3',location:'application-form.component.ts:constructor',message:'navigation state at construct',data:{hasCurrentNavigation:!!nav,stateJobIdPresent:!!nav?.extras?.state?.['jobId'],stateApplicantKeys:nav?.extras?.state?.['applicant']&&typeof nav.extras.state['applicant']==='object'?Object.keys(nav.extras.state['applicant'] as object):[]},timestamp:Date.now()})}).catch(()=>{});
+    // #endregion
   }
 
   ngOnInit(): void {
     if (!this.jobId) {
       this.jobId = this.route.snapshot.paramMap.get('id')!;
     }
+    // #region agent log
+    const pfKeys = this.prefilled && typeof this.prefilled === 'object' ? Object.keys(this.prefilled as object) : [];
+    const hasPrefilledResumeFile = !!(this.prefilled as { resumeFile?: unknown })?.resumeFile;
+    fetch('http://127.0.0.1:7733/ingest/0f69e2c1-3d46-4f1c-8202-5fd142567e69',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'064a78'},body:JSON.stringify({sessionId:'064a78',runId:'pre-fix',hypothesisId:'H3',location:'application-form.component.ts:ngOnInit',message:'form init state',data:{jobId:this.jobId,prefilledKeys:pfKeys,hasPrefilledResumeFile,componentResumeFileSet:!!this.resumeFile},timestamp:Date.now()})}).catch(()=>{});
+    // #endregion
     this.buildForm();
   }
 
@@ -97,25 +105,23 @@ export class ApplicationFormComponent implements OnInit {
     this.resumeUploaded = false;
   }
 
-  submit(): void {
-    this.form.markAllAsTouched();
+ submit(): void {
+  this.form.markAllAsTouched();
 
-    if (!this.resumeFile) {
-      this.resumeError = true;
-    }
+  if (!this.resumeFile) {
+    this.resumeError = true;
+  }
 
-    if (this.form.invalid || !this.resumeFile) {
-      return;
-    }
+  if (this.form.invalid || !this.resumeFile) return;
 
-    this.submitting = true;
-    const val = this.form.value;
+  this.submitting = true;
+  const val = this.form.value;
 
-    const formData = new FormData();
-    formData.append('resume', this.resumeFile);
-    formData.append('jobId', this.jobId);
-    formData.append('coverNote', val.coverNote ?? '');
-    formData.append('applicant', JSON.stringify({
+  this.appService.submit({
+    jobId:      this.jobId,
+    coverNote:  val.coverNote,
+    resumeFile: this.resumeFile,    // ← YEH ADD KARO
+    applicant: {
       firstName:          val.firstName,
       lastName:           val.lastName,
       email:              val.email,
@@ -124,26 +130,18 @@ export class ApplicationFormComponent implements OnInit {
       totalExperience:    val.totalExperience,
       skills:             val.skills,
       education:          val.education,
-    }));
-
-    this.appService.submit({
-      jobId: this.jobId,
-      coverNote: val.coverNote,
-      applicant: {
-        firstName:          val.firstName,
-        lastName:           val.lastName,
-        email:              val.email,
-        phone:              val.phone,
-        currentDesignation: val.currentDesignation,
-        totalExperience:    val.totalExperience,
-        skills:             val.skills,
-        education:          val.education,
-      },
-    }).subscribe({
-      next: () => this.router.navigate(['jobs', this.jobId, 'apply', 'success']),
-      error: () => (this.submitting = false),
-    });
-  }
+    },
+  }).subscribe({
+    next: () => {
+      this.submitting = false;
+      this.router.navigate(['jobs', this.jobId, 'apply', 'success']);
+    },
+    error: (err) => {
+      console.error('Submit error:', err);
+      this.submitting = false;
+    },
+  });
+}
 
   private buildForm(): void {
     const p = this.prefilled;

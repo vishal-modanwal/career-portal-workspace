@@ -1,27 +1,32 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
-import { AppRoutingModule } from './app-routing.module';
+import { RouterModule, Routes } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
 import { AppComponent } from './app.component';
-import { CareerPortalModule } from 'career-portal';
+import {
+  CareerPortalModule,
+  PublicRoutingModule,
+  AdminRoutingModule,
+  ApplyRoutingModule
+} from '@svayam/career-portal';
 
-
-
+const routes: Routes = [
+  { path: '', redirectTo: 'jobs', pathMatch: 'full' },
+];
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
-    AppRoutingModule,
-     CareerPortalModule.forRoot({
-      role: 'admin',  // ← change this to test guard
-      userId: 'demo-user',
-      token: 'demo-token',
+    HttpClientModule,
+    RouterModule.forRoot(routes),
+    PublicRoutingModule,    // ← /jobs routes
+    AdminRoutingModule,     // ← /admin routes
+    ApplyRoutingModule,     // ← /jobs/:id/apply routes
+    CareerPortalModule.forRoot({
+      apiUrl: 'http://localhost:3000'
     }),
   ],
-  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

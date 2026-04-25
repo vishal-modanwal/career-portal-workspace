@@ -1,6 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 import { JobFilter, EmploymentType } from '../../shared/models/job.model';
 import { JobService } from '../../shared/services/job.service';
 
@@ -12,17 +13,20 @@ export class JobFilterComponent implements OnInit {
   @Output() filterChange = new EventEmitter<JobFilter>();
 
   form!: FormGroup;
-  allSkills: string[] = [];
+  allSkills: string[]    = [];
   designations: string[] = [];
 
   employmentTypes: { label: string; value: EmploymentType }[] = [
-    { label: 'Full Time',   value: 'full-time'   },
-    { label: 'Part Time',   value: 'part-time'   },
-    { label: 'Contract',    value: 'contract'    },
-    { label: 'Internship',  value: 'internship'  },
+    { label: 'Full Time',  value: 'full-time'  },
+    { label: 'Part Time',  value: 'part-time'  },
+    { label: 'Contract',   value: 'contract'   },
+    { label: 'Internship', value: 'internship' },
   ];
 
-  constructor(private fb: FormBuilder, private jobService: JobService) {}
+  constructor(
+    private fb: FormBuilder,
+    private jobService: JobService
+  ) {}
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -33,12 +37,20 @@ export class JobFilterComponent implements OnInit {
       skills:         [[]],
     });
 
-    this.jobService.getAllSkills().subscribe(s => (this.allSkills = s));
-    this.jobService.getDesignations().subscribe(d => (this.designations = d));
+    // ← catchError add karo — crash nahi hoga
+    this.jobService.getAllSkills().pipe(
+      catchError(() => of([]))
+    ).subscribe(s => this.allSkills = s);
+
+    this.jobService.getDesignations().pipe(
+      catchError(() => of([]))
+    ).subscribe(d => this.designations = d);
 
     this.form.valueChanges.pipe(
       debounceTime(300),
-      distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
+      distinctUntilChanged((a, b) =>
+        JSON.stringify(a) === JSON.stringify(b)
+      ),
     ).subscribe(val => this.filterChange.emit(this.buildFilter(val)));
   }
 
@@ -55,13 +67,13 @@ export class JobFilterComponent implements OnInit {
   }
 
   reset(): void {
-   this.form.reset({
-    designation: '',
-    experienceMin: null,
-    experienceMax: null,
-   employmentType:  '',
-    skills: []
-  });
+    this.form.reset({
+      designation:    '',
+      experienceMin:  null,
+      experienceMax:  null,
+      employmentType: '',
+      skills:         []
+    });
     this.filterChange.emit({});
   }
 

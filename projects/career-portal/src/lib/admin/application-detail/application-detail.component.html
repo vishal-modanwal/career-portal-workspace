@@ -4,6 +4,8 @@
   </button>
 
   <div class="cp-detail-card">
+
+    <!-- Header -->
     <div class="cp-detail-header">
       <div>
         <h1 class="cp-detail-title">
@@ -23,11 +25,55 @@
       </span>
     </div>
 
+    <!-- Skills -->
     <div class="cp-skill-tags" style="margin: 1rem 0">
-      <span class="cp-tag" *ngFor="let s of app.applicant.skills">{{ s }}</span>
+      <span class="cp-tag" *ngFor="let s of app.applicant.skills">
+        {{ s }}
+      </span>
     </div>
 
-    <section class="cp-detail-section" *ngIf="app.applicant.education.length > 0">
+    <!-- ✅ RESUME SECTION — YEH ADD KIYA -->
+    <section class="cp-detail-section">
+      <h2>Resume</h2>
+
+      <!-- Resume hai -->
+      <div class="cp-resume-actions" *ngIf="app?.resumeUrl; else noResume">
+        <div class="cp-resume-card">
+          <div class="cp-resume-icon">📄</div>
+          <div class="cp-resume-info">
+            <p class="cp-resume-name">
+              {{ app.applicant.firstName }}_{{ app.applicant.lastName }}_Resume
+            </p>
+            <p class="cp-resume-hint">PDF / DOC file</p>
+          </div>
+          <div class="cp-resume-btns">
+            <!-- View in new tab -->
+            <a [href]="getResumeUrl(app?.resumeUrl)" target="_blank" class="cp-btn cp-btn--primary cp-btn--sm">
+              👁 View
+            </a>
+            <!-- Download -->
+            <!-- <a [href]="getResumeUrl(app?.resumeUrl)"
+               [download]="app.applicant.firstName + '_' + app.applicant.lastName + '_Resume'"
+               class="cp-btn cp-btn--ghost cp-btn--sm">
+              ⬇ Download
+            </a> -->
+            <button (click)="downloadResume(app.resumeUrl, 
+                  app.applicant.firstName + '_' + 
+                  app.applicant.lastName + '_Resume')" class="cp-btn cp-btn--ghost cp-btn--sm">
+              ⬇ Download
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resume nahi hai -->
+      <ng-template #noResume>
+        <p class="cp-text-muted">No resume uploaded</p>
+      </ng-template>
+    </section>
+
+    <!-- Education -->
+    <section class="cp-detail-section" *ngIf="(app.applicant.education?.length || 0) > 0">
       <h2>Education</h2>
       <div *ngFor="let e of app.applicant.education" class="cp-edu-row">
         <span>{{ e.degree }}</span>
@@ -36,18 +82,19 @@
       </div>
     </section>
 
+    <!-- Cover Note -->
     <section class="cp-detail-section" *ngIf="app.coverNote">
       <h2>Cover note</h2>
       <p>{{ app.coverNote }}</p>
     </section>
 
+    <!-- Update Status -->
     <section class="cp-detail-section">
       <h2>Update status</h2>
       <div class="cp-form-grid">
         <div class="cp-form-group">
           <label class="cp-label">Status</label>
-          <select class="cp-input" [value]="app.status"
-            (change)="updateStatus(app.id, $any($event.target).value)">
+          <select class="cp-input" [value]="app.status" (change)="updateStatus(app.id, $any($event.target).value)">
             <option *ngFor="let s of statuses" [value]="s">
               {{ statusLabel(s) }}
             </option>
@@ -55,25 +102,20 @@
         </div>
         <div class="cp-form-group">
           <label class="cp-label">Admin notes</label>
-         <input class="cp-input"
-  [value]="adminNotes"
-  (input)="adminNotes = $any($event.target).value"
-  placeholder="Internal notes about this applicant" />
+          <input class="cp-input" [value]="adminNotes" (input)="adminNotes = $any($event.target).value"
+            placeholder="Internal notes about this applicant" />
         </div>
       </div>
       <div class="cp-form-actions" style="margin-top: 1rem">
-        <button class="cp-btn cp-btn--primary"
-          (click)="scheduleInterview(app.id)"
-          [disabled]="saving">
+        <button class="cp-btn cp-btn--primary" (click)="scheduleInterview(app.id)" [disabled]="saving">
           Schedule Interview
         </button>
-        <button class="cp-btn cp-btn--ghost"
-          (click)="updateStatus(app.id, 'rejected')"
-          [disabled]="saving">
+        <button class="cp-btn cp-btn--ghost" (click)="updateStatus(app.id, 'rejected')" [disabled]="saving">
           Reject
         </button>
       </div>
     </section>
+
   </div>
 </div>
 

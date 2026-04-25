@@ -34,4 +34,5 @@ export interface Application {
   appliedAt: Date;
   updatedAt: Date;
   adminNotes?: string;
+  resumeUrl?: string; 
 }
