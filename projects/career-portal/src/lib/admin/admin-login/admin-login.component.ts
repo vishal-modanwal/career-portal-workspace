@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Inject } from '@angular/core';
 import { CAREER_AUTH_CONFIG, CareerAuthConfig } from '../../shared/auth/auth-config.token';
+import { CareerAdminNavigationService } from '../../shared/services/career-admin-navigation.service';
 
 @Component({
   selector: 'cp-admin-login',
@@ -18,7 +18,7 @@ export class AdminLoginComponent {
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
-    private router: Router,
+    private careerNav: CareerAdminNavigationService,
     @Inject(CAREER_AUTH_CONFIG) private config: CareerAuthConfig
   ) {
     this.form = this.fb.group({
@@ -37,8 +37,9 @@ export class AdminLoginComponent {
       this.form.value
     ).subscribe({
       next: (res) => {
-        localStorage.setItem('admin_token', res.token);
-        this.router.navigate(['/admin/jobs']);
+        const key = this.config.adminAuthStorageKey || 'admin_token';
+        localStorage.setItem(key, res.token);
+        void this.careerNav.navigate(['jobs']);
       },
       error: () => {
         this.error = 'Invalid email or password';

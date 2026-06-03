@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ResumeParserService } from '../../shared/services/resume-parser.service';
-import { Applicant } from '../../shared/models/application.model';
 
 @Component({
   selector: 'cp-resume-upload',
@@ -46,15 +45,8 @@ export class ResumeUploadComponent implements OnInit {
   }
 
   skipUpload(): void {
-    // #region agent log
-    fetch('http://127.0.0.1:7733/ingest/0f69e2c1-3d46-4f1c-8202-5fd142567e69',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'064a78'},body:JSON.stringify({sessionId:'064a78',runId:'pre-fix',hypothesisId:'H1',location:'resume-upload.component.ts:skipUpload',message:'navigate skipUpload',data:{commands:['jobs',this.jobId,'apply','form'],jobId:this.jobId},timestamp:Date.now()})}).catch(()=>{});
-    // #endregion
     this.router.navigate(['jobs', this.jobId, 'apply', 'form'], {
       state: { jobId: this.jobId, applicant: {} },
-    }).then(ok => {
-      // #region agent log
-      fetch('http://127.0.0.1:7733/ingest/0f69e2c1-3d46-4f1c-8202-5fd142567e69',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'064a78'},body:JSON.stringify({sessionId:'064a78',runId:'pre-fix',hypothesisId:'H1',location:'resume-upload.component.ts:skipUpload-then',message:'navigate result',data:{navigationSucceeded:ok},timestamp:Date.now()})}).catch(()=>{});
-      // #endregion
     });
   }
 
@@ -62,20 +54,13 @@ export class ResumeUploadComponent implements OnInit {
     this.parsing = true;
     this.error = '';
     this.resumeParser.parse(file).subscribe({
-      next: result => {
+      next: (result) => {
         this.parsing = false;
-        // #region agent log
-        fetch('http://127.0.0.1:7733/ingest/0f69e2c1-3d46-4f1c-8202-5fd142567e69',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'064a78'},body:JSON.stringify({sessionId:'064a78',runId:'pre-fix',hypothesisId:'H1',location:'resume-upload.component.ts:parse-next',message:'navigate after parse',data:{commands:['jobs',this.jobId,'apply','form'],hasExtracted:!!result?.extracted,fileName:file?.name},timestamp:Date.now()})}).catch(()=>{});
-        // #endregion
         this.router.navigate(['jobs', this.jobId, 'apply', 'form'], {
           state: {
             jobId: this.jobId,
             applicant: { ...result.extracted, resumeFile: file },
           },
-        }).then(ok => {
-          // #region agent log
-          fetch('http://127.0.0.1:7733/ingest/0f69e2c1-3d46-4f1c-8202-5fd142567e69',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'064a78'},body:JSON.stringify({sessionId:'064a78',runId:'pre-fix',hypothesisId:'H1',location:'resume-upload.component.ts:parse-next-then',message:'navigate after parse result',data:{navigationSucceeded:ok},timestamp:Date.now()})}).catch(()=>{});
-          // #endregion
         });
       },
       error: () => {

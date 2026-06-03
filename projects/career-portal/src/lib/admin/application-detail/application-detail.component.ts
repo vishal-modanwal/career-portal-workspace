@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Observable, Subject, merge } from 'rxjs';
 import { distinctUntilChanged, filter, map, switchMap, tap } from 'rxjs/operators';
 import {
@@ -10,6 +10,7 @@ import {
 } from '../../shared/models/application.model';
 import { ApplicationService } from '../../shared/services/application.service';
 import { CAREER_AUTH_CONFIG, CareerAuthConfig } from '../../shared/auth/auth-config.token';
+import { CareerAdminNavigationService } from '../../shared/services/career-admin-navigation.service';
 
 @Component({
   selector: 'cp-application-detail',
@@ -40,8 +41,8 @@ export class ApplicationDetailComponent implements OnInit, OnDestroy {
   constructor(
     private appService: ApplicationService,
     private route: ActivatedRoute,
-    private router: Router,
     private fb: FormBuilder,
+    private careerNav: CareerAdminNavigationService,
     @Inject(CAREER_AUTH_CONFIG) private config: CareerAuthConfig,
   ) {
     this.scheduleForm = this.fb.group({
@@ -272,7 +273,7 @@ export class ApplicationDetailComponent implements OnInit, OnDestroy {
   }
 
   goBack(): void {
-    this.router.navigate(['admin', 'applications']);
+    void this.careerNav.navigate(['applications']);
   }
 
   statusLabel(s: ApplicationStatus): string {

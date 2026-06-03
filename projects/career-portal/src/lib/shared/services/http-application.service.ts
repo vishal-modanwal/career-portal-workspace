@@ -20,7 +20,8 @@ export class HttpApplicationService extends ApplicationService {
   }
 
   private authHeadersJson(): HttpHeaders {
-    const token = typeof localStorage !== 'undefined' ? localStorage.getItem('admin_token') : null;
+    const key = this.config.adminAuthStorageKey || 'admin_token';
+    const token = typeof localStorage !== 'undefined' ? localStorage.getItem(key) : null;
     let headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     if (token) {
       headers = headers.set('Authorization', `Bearer ${token}`);
@@ -119,8 +120,6 @@ export class HttpApplicationService extends ApplicationService {
 
   override patchApplicationStatus(id: string, payload: ApplicationStatusPatchPayload): Observable<any> {
     const body = this.buildStatusPatchBody(payload);
-    // Temporary debug: verify exact payload from consuming app.
-    console.log('[career-portal] PATCH /api/applications/:id/status body', body);
     return this.http.patch(`${this.base()}/${id}/status`, body, {
       headers: this.authHeadersJson(),
     });

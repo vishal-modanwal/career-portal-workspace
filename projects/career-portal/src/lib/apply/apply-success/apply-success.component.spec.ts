@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { ApplySuccessComponent } from './apply-success.component';
 
@@ -8,9 +9,9 @@ describe('ApplySuccessComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ApplySuccessComponent ]
-    })
-    .compileComponents();
+      imports: [RouterTestingModule],
+      declarations: [ApplySuccessComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

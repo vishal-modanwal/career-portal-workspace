@@ -20,7 +20,7 @@ export class JobDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.job$ = this.route.paramMap.pipe(
-      switchMap(params => this.jobService.getJobById(params.get('id')!)),
+      switchMap((params) => this.jobService.getJobById(params.get('id')!)),
     );
   }
 

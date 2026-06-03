@@ -6,6 +6,10 @@
 
   <form class="cp-form-card" [formGroup]="form" (ngSubmit)="save()">
 
+    <p *ngIf="showFormInvalidSummary" class="cp-form-error-banner" role="alert">
+      Please fix the highlighted fields. Required items are marked with *.
+    </p>
+
     <div class="cp-form-grid">
       <div class="cp-form-group">
         <label class="cp-label">Job title *</label>
@@ -18,16 +22,25 @@
       <div class="cp-form-group">
         <label class="cp-label">Designation *</label>
         <input class="cp-input" formControlName="designation" placeholder="e.g. Senior Frontend Developer" />
+        <span class="cp-error" *ngIf="form.get('designation')?.touched && form.get('designation')?.invalid">
+          Designation is required
+        </span>
       </div>
 
       <div class="cp-form-group">
         <label class="cp-label">Department *</label>
         <input class="cp-input" formControlName="department" placeholder="e.g. Engineering" />
+        <span class="cp-error" *ngIf="form.get('department')?.touched && form.get('department')?.invalid">
+          Department is required
+        </span>
       </div>
 
       <div class="cp-form-group">
         <label class="cp-label">Location *</label>
         <input class="cp-input" formControlName="location" placeholder="e.g. Remote / Bangalore" />
+        <span class="cp-error" *ngIf="form.get('location')?.touched && form.get('location')?.invalid">
+          Location is required
+        </span>
       </div>
 
       <div class="cp-form-group">
@@ -35,6 +48,9 @@
         <select class="cp-input" formControlName="employmentType">
           <option *ngFor="let t of employmentTypes" [value]="t.value">{{ t.label }}</option>
         </select>
+        <span class="cp-error" *ngIf="form.get('employmentType')?.touched && form.get('employmentType')?.invalid">
+          Employment type is required
+        </span>
       </div>
 
       <div class="cp-form-group">
@@ -47,13 +63,21 @@
       </div>
 
       <div class="cp-form-group">
-        <label class="cp-label">Experience min (years)</label>
+        <label class="cp-label">Experience min (years) *</label>
         <input class="cp-input" type="number" formControlName="experienceMin" min="0" />
+        <span class="cp-error" *ngIf="form.get('experienceMin')?.touched && form.get('experienceMin')?.invalid">
+          <ng-container *ngIf="form.get('experienceMin')?.errors?.['required']">Minimum experience is required</ng-container>
+          <ng-container *ngIf="form.get('experienceMin')?.errors?.['min']">Must be 0 or greater</ng-container>
+        </span>
       </div>
 
       <div class="cp-form-group">
-        <label class="cp-label">Experience max (years)</label>
+        <label class="cp-label">Experience max (years) *</label>
         <input class="cp-input" type="number" formControlName="experienceMax" min="0" />
+        <span class="cp-error" *ngIf="form.get('experienceMax')?.touched && form.get('experienceMax')?.invalid">
+          <ng-container *ngIf="form.get('experienceMax')?.errors?.['required']">Maximum experience is required</ng-container>
+          <ng-container *ngIf="form.get('experienceMax')?.errors?.['min']">Must be 0 or greater</ng-container>
+        </span>
       </div>
     </div>
 
@@ -61,6 +85,9 @@
       <label class="cp-label">Description *</label>
       <textarea class="cp-input cp-textarea" formControlName="description"
         placeholder="Describe the role..." rows="4"></textarea>
+      <span class="cp-error" *ngIf="form.get('description')?.touched && form.get('description')?.invalid">
+        Description is required
+      </span>
     </div>
 
     <div class="cp-form-group cp-form-group--full">
@@ -76,26 +103,40 @@
     </div>
 
     <div class="cp-form-group cp-form-group--full">
-      <label class="cp-label">Responsibilities</label>
-      <div *ngFor="let ctrl of responsibilities.controls; let i = index"
-           class="cp-array-row">
-        <input class="cp-input" [formControl]="$any(ctrl)"
-          placeholder="e.g. Lead frontend architecture" />
-        <button type="button" class="cp-btn cp-btn--danger cp-btn--sm"
-          (click)="removeResponsibility(i)">×</button>
+      <label class="cp-label">Responsibilities *</label>
+      <p class="cp-form-hint" *ngIf="responsibilities.invalid && (saveAttempted || responsibilities.touched)">
+        Each line must have text (empty rows block saving).
+      </p>
+      <div *ngFor="let ctrl of responsibilities.controls; let i = index" class="cp-array-entry">
+        <div class="cp-array-row">
+          <input class="cp-input" [formControl]="$any(ctrl)"
+            placeholder="e.g. Lead frontend architecture" />
+          <button type="button" class="cp-btn cp-btn--danger cp-btn--sm"
+            (click)="removeResponsibility(i)">×</button>
+        </div>
+        <span class="cp-error" *ngIf="ctrl.touched && ctrl.invalid">
+          Enter this responsibility or remove the row
+        </span>
       </div>
       <button type="button" class="cp-btn cp-btn--ghost cp-btn--sm"
         (click)="addResponsibility()">+ Add responsibility</button>
     </div>
 
     <div class="cp-form-group cp-form-group--full">
-      <label class="cp-label">Requirements</label>
-      <div *ngFor="let ctrl of requirements.controls; let i = index"
-           class="cp-array-row">
-        <input class="cp-input" [formControl]="$any(ctrl)"
-          placeholder="e.g. 3+ years Angular experience" />
-        <button type="button" class="cp-btn cp-btn--danger cp-btn--sm"
-          (click)="removeRequirement(i)">×</button>
+      <label class="cp-label">Requirements *</label>
+      <p class="cp-form-hint" *ngIf="requirements.invalid && (saveAttempted || requirements.touched)">
+        Each line must have text (empty rows block saving).
+      </p>
+      <div *ngFor="let ctrl of requirements.controls; let i = index" class="cp-array-entry">
+        <div class="cp-array-row">
+          <input class="cp-input" [formControl]="$any(ctrl)"
+            placeholder="e.g. 3+ years Angular experience" />
+          <button type="button" class="cp-btn cp-btn--danger cp-btn--sm"
+            (click)="removeRequirement(i)">×</button>
+        </div>
+        <span class="cp-error" *ngIf="ctrl.touched && ctrl.invalid">
+          Enter this requirement or remove the row
+        </span>
       </div>
       <button type="button" class="cp-btn cp-btn--ghost cp-btn--sm"
         (click)="addRequirement()">+ Add requirement</button>

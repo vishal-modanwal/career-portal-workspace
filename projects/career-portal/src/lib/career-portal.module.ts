@@ -4,19 +4,16 @@ import { CAREER_AUTH_CONFIG, CareerAuthConfig } from './shared/auth/auth-config.
 import { ApplicationService } from './shared/services/application.service';
 import { HttpApplicationService } from './shared/services/http-application.service';
 import { PublicModule } from './public/public.module';
-import { AdminModule } from './admin/admin.module';
 import { ApplyModule } from './apply/apply.module';
 
 @NgModule({
   imports: [
     CommonModule,
     PublicModule,
-    AdminModule,
     ApplyModule,
   ],
   exports: [
     PublicModule,
-    AdminModule,
     ApplyModule,
   ]
 })

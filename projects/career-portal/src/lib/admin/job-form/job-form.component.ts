@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { JobService } from '../../shared/services/job.service';
 import { Job, EmploymentType } from '../../shared/models/job.model';
+import { CareerAdminNavigationService } from '../../shared/services/career-admin-navigation.service';
 
 @Component({
   selector: 'cp-job-form',
@@ -13,6 +14,8 @@ export class JobFormComponent implements OnInit {
   isEdit = false;
   jobId: string | null = null;
   saving = false;
+  /** Set when user submits while invalid — drives summary banner in template. */
+  saveAttempted = false;
 
   employmentTypes: { label: string; value: EmploymentType }[] = [
     { label: 'Full Time',  value: 'full-time'  },
@@ -24,7 +27,7 @@ export class JobFormComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private jobService: JobService,
-    private router: Router,
+    private careerNav: CareerAdminNavigationService,
     private route: ActivatedRoute,
   ) {}
 
@@ -50,6 +53,11 @@ export class JobFormComponent implements OnInit {
 
   get skillsArray(): string[] {
     return this.form.value.skills ?? [];
+  }
+
+  /** After a failed submit, show a single message at the top of the form. */
+  get showFormInvalidSummary(): boolean {
+    return this.saveAttempted && this.form?.invalid === true;
   }
 
   addResponsibility(): void {
@@ -85,24 +93,26 @@ export class JobFormComponent implements OnInit {
 
   save(): void {
     if (this.form.invalid) {
+      this.saveAttempted = true;
       this.form.markAllAsTouched();
       return;
     }
+    this.saveAttempted = false;
     this.saving = true;
     const payload = this.form.value;
 
     const obs = this.isEdit && this.jobId
       ? this.jobService.updateJob(this.jobId, payload)
-      : this.jobService.createJob({ ...payload, postedBy: 'admin-001' });
+      : this.jobService.createJob({ ...payload, postedBy: 'admin' });
 
     obs.subscribe({
-      next: () => this.router.navigate(['admin', 'jobs']),
+      next: () => void this.careerNav.navigate(['jobs']),
       error: () => (this.saving = false),
     });
   }
 
   cancel(): void {
-    this.router.navigate(['admin', 'jobs']);
+    void this.careerNav.navigate(['jobs']);
   }
 
   private buildForm(): void {

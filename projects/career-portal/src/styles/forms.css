@@ -103,6 +103,32 @@
   flex: 1;
 }
 
+.cp-array-entry {
+  margin-bottom: 0.65rem;
+}
+
+.cp-array-entry > .cp-error {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.cp-form-error-banner {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--cp-radius-md);
+  border: 1px solid var(--cp-danger-border);
+  background: var(--cp-danger-bg);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--cp-danger);
+}
+
+.cp-form-hint {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--cp-text-secondary);
+}
+
 .cp-edu-form-row {
   display: grid;
   grid-template-columns: 2fr 2fr 1fr auto;

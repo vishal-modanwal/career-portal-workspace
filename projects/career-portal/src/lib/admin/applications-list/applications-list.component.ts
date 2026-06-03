@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, switchMap, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { Application, ApplicationStatus } from '../../shared/models/application.model';
 import { ApplicationService } from '../../shared/services/application.service';
 import { JobService } from '../../shared/services/job.service';
 import { Job } from '../../shared/models/job.model';
+import { CareerAdminNavigationService } from '../../shared/services/career-admin-navigation.service';
 
 @Component({
   selector: 'cp-applications-list',
@@ -25,12 +26,16 @@ export class ApplicationsListComponent implements OnInit {
     private jobService: JobService,
     private route: ActivatedRoute,
     private router: Router,
+    private careerNav: CareerAdminNavigationService,
   ) {}
 
   ngOnInit(): void {
     this.jobs$ = this.jobService.getAllJobs();
     this.selectedJobId = this.route.snapshot.queryParamMap.get('jobId');
+    this.refreshApplications();
+  }
 
+  private refreshApplications(): void {
     this.applications$ = this.selectedJobId
       ? this.appService.getByJobId(this.selectedJobId)
       : this.appService.getAllApplications();
@@ -42,17 +47,18 @@ export class ApplicationsListComponent implements OnInit {
       queryParams: { jobId: jobId || null },
       queryParamsHandling: 'merge',
     });
-    this.applications$ = jobId
-      ? this.appService.getByJobId(jobId)
-      : this.appService.getAllApplications();
+    this.refreshApplications();
   }
 
   updateStatus(id: string, status: ApplicationStatus): void {
-    this.appService.updateStatus(id, status).subscribe();
+    this.appService.updateStatus(id, status).subscribe({
+      next: () => this.refreshApplications(),
+      error: (err) => console.error(err),
+    });
   }
 
   viewDetail(id: string): void {
-    this.router.navigate(['admin', 'applications', id]);
+    void this.careerNav.navigate(['applications', id]);
   }
 
   statusLabel(s: ApplicationStatus): string {

@@ -5,12 +5,12 @@ import { ApplySuccessComponent } from './apply-success/apply-success.component';
 
 const routes: Routes = [
   {
-    path: 'jobs',          // ← '' se 'jobs' karo
+    path: 'jobs',
     children: [
-      { path: ':id/apply',   component: ApplicationFormComponent },
+      { path: ':id/apply', component: ApplicationFormComponent },
       { path: ':id/apply/success', component: ApplySuccessComponent },
-    ]
-  }
+    ],
+  },
 ];
 
 @NgModule({

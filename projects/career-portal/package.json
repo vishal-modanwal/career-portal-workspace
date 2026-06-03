@@ -11,5 +11,5 @@
     "uuid": "^8.3.2"
   },
   "allowedNonPeerDependencies": ["uuid"],
-  "sideEffects": false
+  "sideEffects": true
 }

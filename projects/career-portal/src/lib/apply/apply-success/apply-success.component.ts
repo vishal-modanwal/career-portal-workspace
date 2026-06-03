@@ -8,7 +8,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class ApplySuccessComponent implements OnInit {
   jobId!: string;
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     this.jobId = this.route.snapshot.paramMap.get('id')!;

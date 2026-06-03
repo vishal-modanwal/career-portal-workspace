@@ -5,12 +5,12 @@ import { JobDetailComponent } from './job-details/job-details.component';
 
 const routes: Routes = [
   {
-    path: 'jobs',          // ← '' se 'jobs' karo
+    path: 'jobs',
     children: [
-      { path: '',    component: JobBoardComponent },
+      { path: '', component: JobBoardComponent },
       { path: ':id', component: JobDetailComponent },
-    ]
-  }
+    ],
+  },
 ];
 
 @NgModule({
